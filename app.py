@@ -20,11 +20,13 @@ class InfoSobre(BaseModel):
 
 @st.cache_resource
 def conectar_hoja():
-    scopes = [
-        https:// + https://googleapis.com + /auth/spreadsheets
-        https:// + https://googleapis.com + /auth/drive
+    BASE = "https://googleapis.com"
 
-    ]
+SCOPES = [
+    BASE + "spreadsheets",
+    BASE + "drive"
+]
+
     try:
         creds_dict = json.loads(st.secrets["GOOGLE_JSON"])
         creds = Credentials.from_service_account_info(creds_dict, scopes=scopes)
