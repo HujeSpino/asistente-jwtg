@@ -20,8 +20,7 @@ class InfoSobre(BaseModel):
 
 @st.cache_resource
 def conectar_hoja():
-    
-scopes = [
+    scopes = [
    "https://www.googleapis.com/auth/spreadsheets",
    "https://www.googleapis.com/auth/drive"
 ]
