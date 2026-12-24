@@ -25,9 +25,9 @@ def conectar_hoja():
         "https://googleapis.com"
     ]
     try:
-        creds_dict = dict(st.secrets["gcp_service_account"])
+        creds_dict = json.loads(st.secrets["GOOGLE_JSON"])
         creds = Credentials.from_service_account_info(creds_dict, scopes=scopes)
-    except:
+    except Exception:
         creds = Credentials.from_service_account_file("credenciales.json", scopes=scopes)
     
     cliente = gspread.authorize(creds)
