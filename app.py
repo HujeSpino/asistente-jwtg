@@ -22,7 +22,7 @@ class InfoSobre(BaseModel):
 def conectar_hoja():
     base = "https://googleapis.com" + "auth/"
     scopes = [
-        base + "spreadsheets"
+        base + "spreadsheets",
         base + "drive"
     ]
     try:
